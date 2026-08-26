@@ -1,0 +1,130 @@
+.skills {
+  background: var(--black);
+  color: var(--text-on-black);
+  padding: 90px 0 100px;
+  overflow: hidden;
+}
+
+/* --- Marquee strip --- */
+.skills__marquee {
+  border-top: 1px solid var(--border-on-black);
+  border-bottom: 1px solid var(--border-on-black);
+  padding: 18px 0;
+  margin-bottom: 60px;
+  overflow: hidden;
+}
+
+.skills__marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: skillsMarquee 22s linear infinite;
+}
+
+.skills__marquee-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #141a14;
+  color: var(--text-on-black-dim);
+  flex-shrink: 0;
+}
+
+@keyframes skillsMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__marquee-track { animation: none; }
+}
+
+/* --- Heading --- */
+.skills__heading {
+  font-size: clamp(2rem, 5.2vw, 3.2rem);
+  color: var(--text-on-black);
+  margin-bottom: 16px;
+}
+
+.skills__heading-accent {
+  color: var(--lime);
+}
+
+.skills__subtitle {
+  color: var(--text-on-black-dim);
+  max-width: 520px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 50px;
+}
+
+/* --- Category cards --- */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.skills__card {
+  background: #141a14;
+  border: 1px solid var(--border-on-black);
+  border-radius: 18px;
+  padding: 26px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.skills__card:hover {
+  border-color: rgba(182, 255, 92, 0.35);
+  transform: translateY(-3px);
+}
+
+.skills__card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-on-black-dim);
+  margin-bottom: 20px;
+}
+
+.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 18px;
+}
+
+.skills__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 78px;
+  text-align: center;
+}
+
+.skills__item-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #1b241b;
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.skills__item:hover .skills__item-icon {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(182, 255, 92, 0.14);
+}
+
+.skills__item-label {
+  font-size: 0.72rem;
+  color: var(--text-on-black-dim);
+  line-height: 1.3;
+}

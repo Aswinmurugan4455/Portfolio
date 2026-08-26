@@ -1,0 +1,104 @@
+.lanyard {
+  --angle: 8deg;
+  --grab: grab;
+  width: 100%;
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20px;
+  perspective: 900px;
+}
+
+.lanyard__pivot {
+  position: relative;
+  transform: rotate(var(--angle));
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: var(--grab);
+}
+
+.lanyard__strap {
+  width: 26px;
+  height: 130px;
+  background: repeating-linear-gradient(
+    45deg,
+    #1e293b,
+    #1e293b 6px,
+    #334155 6px,
+    #334155 12px
+  );
+  border-radius: 4px;
+}
+
+.lanyard__clip {
+  width: 34px;
+  height: 16px;
+  background: #cbd5e1;
+  border-radius: 3px;
+  margin-top: -4px;
+  box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.lanyard__card {
+  width: 220px;
+  height: 300px;
+  border-radius: 14px;
+  margin-top: -2px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 18px 18px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.lanyard__hole {
+  position: absolute;
+  top: 10px;
+  width: 40px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+}
+
+.lanyard__photo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  margin-top: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+}
+
+.lanyard__photo--placeholder {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+}
+
+.lanyard__name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.lanyard__role {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.lanyard__stripe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+}

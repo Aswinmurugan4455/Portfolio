@@ -1,0 +1,116 @@
+.boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #0a0e0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s ease;
+}
+
+.boot-loader.is-fading {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.boot-loader__orb-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  perspective: 400px;
+}
+
+.boot-loader__orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.boot-loader__orb--1 {
+  border-top-color: #b6ff5c;
+  border-right-color: rgba(182, 255, 92, 0.3);
+  animation: spin3d 1.6s linear infinite;
+}
+
+.boot-loader__orb--2 {
+  inset: 12px;
+  border-bottom-color: #7ff0a8;
+  border-left-color: rgba(127, 240, 168, 0.25);
+  animation: spin3dRev 1.1s linear infinite;
+}
+
+.boot-loader__orb-core {
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  background: #b6ff5c;
+  box-shadow: 0 0 24px 4px rgba(182, 255, 92, 0.5);
+  animation: pulseCore 1.4s ease-in-out infinite;
+}
+
+@keyframes spin3d {
+  0% { transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(20deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes spin3dRev {
+  0% { transform: rotateX(-15deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(-15deg) rotateY(-360deg) rotateZ(-360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.75; }
+}
+
+.boot-loader__lines {
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  min-width: 280px;
+}
+
+.boot-loader__check {
+  color: #b6ff5c;
+}
+
+.boot-loader__line {
+  color: #cfd6cb;
+  animation: fadeInLine 0.25s ease;
+}
+
+.boot-loader__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #7ff0a8;
+  margin-left: 2px;
+  animation: cursorBlink 0.9s steps(1) infinite;
+  vertical-align: middle;
+}
+
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cursorBlink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-loader__line,
+  .boot-loader__cursor,
+  .boot-loader__orb--1,
+  .boot-loader__orb--2,
+  .boot-loader__orb-core {
+    animation: none;
+  }
+}
