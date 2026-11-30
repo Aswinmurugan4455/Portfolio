@@ -1,16 +1,83 @@
-# React + Vite
+# Aswin Murugan — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio website built with React and Vite to showcase my technical skills, projects, and development journey.
 
-Currently, two official plugins are available:
+🌐 **Live Website:** https://portfolio-aswin-murugan.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## About the Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This portfolio serves as my personal professional website, presenting my background, technical capabilities, and projects across software development and robotics.
 
-## Expanding the ESLint configuration
+It provides an overview of my development experience and my ongoing journey into robotics software engineering.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+- **Frontend:** React.js
+- **Build Tool:** Vite
+- **Languages:** JavaScript, HTML, CSS
+- **Backend Technology:** Django
+- **Deployment:** Vercel
+- **Version Control:** Git and GitHub
+
+*Note: Django is listed as a backend technology in my broader development skill set; it is not necessarily part of this portfolio application's implementation.*
+
+## Features
+
+- Personal introduction and professional profile
+- Technical skills showcase
+- Project portfolio
+- Responsive website design
+- Live deployment using Vercel
+
+## Live Demo
+
+Explore the deployed website:
+
+**[Visit My Portfolio](https://portfolio-aswin-murugan.vercel.app/)**
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Aswinmurugan4455/Portfolio.git
+```
+
+Navigate into the project:
+
+```bash
+cd Portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+## Author
+
+**Aswin Murugan**
+
+- GitHub: https://github.com/Aswinmurugan4455
+- Portfolio: https://portfolio-aswin-murugan.vercel.app/
+
+---
+
+*Designed and developed to showcase my work in software development and robotics.*
