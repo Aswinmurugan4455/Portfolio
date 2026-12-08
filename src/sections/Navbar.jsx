@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import "./Navbar.css";
 
 const LINKS = [
-  { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];

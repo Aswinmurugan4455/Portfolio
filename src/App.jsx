@@ -17,8 +17,8 @@ export default function App() {
       <CustomCursor />
       <Navbar />
       <Hero />
-      <Projects />
       <Reveal><About /></Reveal>
+      <Projects />
       <Reveal><Skills /></Reveal>
       <Reveal><Contact /></Reveal>
     </div>
