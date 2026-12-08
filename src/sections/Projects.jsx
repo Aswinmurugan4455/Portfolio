@@ -1,55 +1,77 @@
-import React from "react";
-import ParticleTypography from "../components/ParticleTypography/ParticleTypography";
-import ProjectCarousel from "../components/ProjectCarousel/ProjectCarousel";
-import TiltCard from "../components/TiltCard/TiltCard";
 import "./Projects.css";
 
-const PROJECTS = [
-  {
-    label: "Automation Dashboard",
-    description:
-      "A simulated factory-floor monitoring dashboard — machines and stations with live status (running/idle/fault) and sensor-style values. React frontend with color-coded status cards, Django backend with a simulated live data feed.",
-    tags: ["React", "Django", "Automation"],
-  },
+const ROBOT_PROJECT = {
+  label: "In-House 5-Axis Robot",
+  description:
+    "At ICA, I led the wiring and PLC programming for an in-house 5-axis robot. I integrated DVP16SP I/O with the custom robot controller, wired the servo drive CN1 connectors, and terminated wiring on DIN-rail terminals.",
+  tags: ["PLC", "Wiring", "Robotics"],
+};
+
+const DASHBOARD_CONCEPT = {
+  label: "Automation Dashboard Concept",
+  description:
+    "I’d like to build a dashboard for monitoring a simulated factory floor. The idea is to use React to show machine statuses and sensor readings from a simulated Django data feed.",
+  tags: ["React", "Django", "Automation"],
+  tagsLabel: "Planned technologies",
+};
+
+const OTHER_PROJECTS = [
   {
     label: "BrokeLuxury",
-    description:
-      "A multi-page e-commerce concept site for a clothing brand — built end to end as a frontend web project.",
+    description: "A multi-page e-commerce concept site for a clothing brand.",
     tags: ["Web", "Frontend"],
+  },
+  {
+    label: "Tip Calculator",
+    description: "A browser-based tip calculator built during a full-stack development course.",
+    tags: ["HTML", "CSS", "JavaScript"],
   },
 ];
 
+function ProjectCard({ project, children }) {
+  return (
+    <article className="projects__card panel">
+      <h3>{project.label}</h3>
+      <p>{project.description}</p>
+      {children}
+      <ul className="projects__tags" aria-label={project.tagsLabel ?? "Technologies"}>
+        {project.tags.map((tag) => (
+          <li key={tag} className="projects__tag">{tag}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function DashboardPreview() {
+  return (
+    <figure className="projects__preview">
+      <figcaption>Proposed machine status display</figcaption>
+      <ul>
+        <li><span>Station A</span><strong className="projects__status--running">Running</strong></li>
+        <li><span>Station B</span><strong className="projects__status--idle">Idle</strong></li>
+        <li><span>Station C</span><strong className="projects__status--fault">Fault</strong></li>
+      </ul>
+    </figure>
+  );
+}
+
 export default function Projects() {
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="projects" aria-labelledby="projects-heading">
       <div className="container">
-        <span className="section-eyebrow section-eyebrow--on-black">Projects</span>
-        <ParticleTypography text="PROJECTS" fontSize={110} gap={5} particleColor="#b6ff5c" />
+        <h2 id="projects-heading">Featured Projects</h2>
+        <div className="projects__grid projects__grid--featured">
+          <ProjectCard project={ROBOT_PROJECT} />
+          <ProjectCard project={DASHBOARD_CONCEPT}>
+            <DashboardPreview />
+          </ProjectCard>
+        </div>
 
-        <p className="projects__hint">Drag, swipe, or use the arrows to browse.</p>
-
-        <ProjectCarousel items={PROJECTS} />
-
-        <div className="projects__list">
-          {PROJECTS.map((p, i) => (
-            <TiltCard key={p.label} className="projects__row" maxTilt={4}>
-              <div className="projects__row-top">
-                <span className="projects__row-num">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="projects__row-label">PROJECT</span>
-                <span className="projects__row-live">
-                  <span className="projects__row-dot" /> LIVE PROJECT
-                </span>
-              </div>
-              <h4>{p.label}</h4>
-              <p>{p.description}</p>
-              <div className="projects__tags">
-                {p.tags.map((t) => (
-                  <span key={t} className="projects__tag">{t}</span>
-                ))}
-              </div>
-            </TiltCard>
+        <h2 className="projects__more">More Projects</h2>
+        <div className="projects__grid">
+          {OTHER_PROJECTS.map((project) => (
+            <ProjectCard key={project.label} project={project} />
           ))}
         </div>
       </div>
