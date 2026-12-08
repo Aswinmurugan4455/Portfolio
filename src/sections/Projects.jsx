@@ -23,11 +23,6 @@ const OTHER_PROJECTS = [
     description: "A multi-page e-commerce concept site for a clothing brand.",
     tags: ["Web", "Frontend"],
   },
-  {
-    label: "Tip Calculator",
-    description: "A browser-based tip calculator built during a full-stack development course.",
-    tags: ["HTML", "CSS", "JavaScript"],
-  },
 ];
 
 function ProjectCard({ project, children }) {
