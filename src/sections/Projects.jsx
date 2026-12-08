@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import ParticleTypography from "../components/ParticleTypography/ParticleTypography";
 import "./Projects.css";
 
 const ROBOT_PROJECT = {
@@ -57,10 +59,25 @@ function DashboardPreview() {
 }
 
 export default function Projects() {
+  const [showParticles, setShowParticles] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setShowParticles(!motion.matches);
+
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
   return (
     <section id="projects" className="projects" aria-labelledby="projects-heading">
       <div className="container">
-        <h2 id="projects-heading">Featured Projects</h2>
+        <h2 id="projects-heading" className={showParticles ? "projects__heading--visually-hidden" : undefined}>Projects</h2>
+        {showParticles && (
+          <div aria-hidden="true">
+            <ParticleTypography text="PROJECTS" fontSize={110} gap={5} particleColor="#b6ff5c" />
+          </div>
+        )}
         <div className="projects__grid projects__grid--featured">
           <ProjectCard project={ROBOT_PROJECT} />
           <ProjectCard project={DASHBOARD_CONCEPT}>
