@@ -1,4 +1,4 @@
-import React from "react";
+import Reveal from "../components/Reveal/Reveal";
 import Lanyard from "../components/Lanyard/Lanyard";
 import Magnetic from "../components/Magnetic/Magnetic";
 import useParallax from "../components/Parallax/useParallax";
@@ -21,42 +21,39 @@ export default function About() {
       }} />
 
       <div className="container about__inner">
-        <div className="about__text">
+        <Reveal className="about__text">
           <span className="section-eyebrow section-eyebrow--on-black">About</span>
           <h2>ABOUT ME</h2>
           <p>
-            I'm Aswin Murugan, a final-year BE Robotics and Automation
-            Engineering student at Sri Ramakrishna Engineering College,
-            Coimbatore, working toward full-stack and software engineering
-            roles. I'm building out React on the frontend and Django on the
-            backend, with the goal of shipping real, production-style web
-            applications.
+            I'm Aswin Murugan, a Robotics and Automation engineering graduate
+            from Sri Ramakrishna Engineering College, Coimbatore. My focus is
+            robotics software development, autonomous mobile robots,
+            simulation and industrial automation.
           </p>
           <p>
-            What sets my background apart: real time on the factory floor.
-            Delta PLC programming with ISPSoft and DIAScreen, ASDA-E3 servo
-            drives, HMI programming, ladder logic, and programming
-            multi-brand robots including Epson SCARA/6-axis, Rane, and
-            Runma. That systems-level, debug-under-pressure mindset carries
-            straight into how I approach software.
+            My background includes hands-on PLC and HMI programming across
+            Delta, Mitsubishi, Allen-Bradley and Omron platforms, industrial
+            robot programming, and AMR exposure. I build ROS 2 projects using
+            Python, URDF/Xacro, TF2, RViz2 and Gazebo, while developing my
+            embedded C and C# skills.
           </p>
           <Magnetic>
             <a href="#contact" className="btn btn--gradient">
               Contact Me →
             </a>
           </Magnetic>
-        </div>
+        </Reveal>
 
-        <div className="about__lanyard">
+        <Reveal className="about__lanyard">
           <Lanyard
             name="Aswin Murugan"
-            role="Full-Stack / Software Engineer"
+            role="Robotics & Automation Engineer"
             photoUrl={aswinPhoto}
             strapColor="#b6ff5c"
             cardColor="#161616"
           />
           <p className="about__lanyard-hint">↑ drag it</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,54 +2,41 @@ import { useEffect, useState } from "react";
 import ParticleTypography from "../components/ParticleTypography/ParticleTypography";
 import "./Projects.css";
 
-const ROBOT_PROJECT = {
-  label: "In-House 5-Axis Robot",
-  description:
-    "At ICA, I led the wiring and PLC programming for an in-house 5-axis robot. I integrated DVP16SP I/O with the custom robot controller, wired the servo drive CN1 connectors, and terminated wiring on DIN-rail terminals.",
-  tags: ["PLC", "Wiring", "Robotics"],
-};
-
-const DASHBOARD_CONCEPT = {
-  label: "Automation Dashboard Concept",
-  description:
-    "I’d like to build a dashboard for monitoring a simulated factory floor. The idea is to use React to show machine statuses and sensor readings from a simulated Django data feed.",
-  tags: ["React", "Django", "Automation"],
-  tagsLabel: "Planned technologies",
-};
-
-const OTHER_PROJECTS = [
+const PROJECTS = [
   {
-    label: "BrokeLuxury",
-    description: "A multi-page e-commerce concept site for a clothing brand.",
-    tags: ["Web", "Frontend"],
+    label: "AswinBot Omni",
+    status: "In development",
+    description:
+      "A ROS 2 Mecanum-wheel warehouse robot project. The current work focuses on reusable URDF/Xacro geometry, continuous wheel and roller joints, TF2 and RViz2 visualization. Earlier AswinBot milestones include ROS 2 communication, robot modeling, and simulated LiDAR and camera integration.",
+    tags: ["ROS 2 Humble", "Python", "URDF/Xacro", "TF2", "RViz2", "Gazebo"],
+    url: "https://github.com/Aswinmurugan4455/ros2-robotics-learning",
+  },
+  {
+    label: "Automatic Bottle Filling Station",
+    status: "Simulation completed · 12/12 FAT tests passed",
+    description:
+      "Delta DVP-ES2 ladder logic for an automatic ten-bottle batch filling station, with conveyor and valve sequencing, a three-second filling cycle, duplicate-fill prevention, manual stop and controlled restart. Validated in ISPSoft and COMMGR simulation.",
+    tags: ["Delta DVP-ES2", "ISPSoft", "COMMGR", "Ladder Logic", "SET/RST", "FAT"],
+    url: "https://github.com/Aswinmurugan4455/Industrial-PLC-HMI-Automation",
   },
 ];
 
-function ProjectCard({ project, children }) {
+function ProjectCard({ project }) {
   return (
     <article className="projects__card panel">
       <h3>{project.label}</h3>
+      <span className="projects__status">{project.status}</span>
       <p>{project.description}</p>
-      {children}
-      <ul className="projects__tags" aria-label={project.tagsLabel ?? "Technologies"}>
+      <ul className="projects__tags" aria-label="Technologies">
         {project.tags.map((tag) => (
           <li key={tag} className="projects__tag">{tag}</li>
         ))}
       </ul>
+      <a className="btn btn--outline-white projects__link" href={project.url}
+        target="_blank" rel="noopener noreferrer">
+        View on GitHub →
+      </a>
     </article>
-  );
-}
-
-function DashboardPreview() {
-  return (
-    <figure className="projects__preview">
-      <figcaption>Proposed machine status display</figcaption>
-      <ul>
-        <li><span>Station A</span><strong className="projects__status--running">Running</strong></li>
-        <li><span>Station B</span><strong className="projects__status--idle">Idle</strong></li>
-        <li><span>Station C</span><strong className="projects__status--fault">Fault</strong></li>
-      </ul>
-    </figure>
   );
 }
 
@@ -74,15 +61,7 @@ export default function Projects() {
           </div>
         )}
         <div className="projects__grid projects__grid--featured">
-          <ProjectCard project={ROBOT_PROJECT} />
-          <ProjectCard project={DASHBOARD_CONCEPT}>
-            <DashboardPreview />
-          </ProjectCard>
-        </div>
-
-        <h2 className="projects__more">More Projects</h2>
-        <div className="projects__grid">
-          {OTHER_PROJECTS.map((project) => (
+          {PROJECTS.map((project) => (
             <ProjectCard key={project.label} project={project} />
           ))}
         </div>

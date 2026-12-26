@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import "./ParticleTypography.css";
 
 /**
@@ -37,39 +37,56 @@ export default function ParticleTypography({
     const ctx = canvas.getContext("2d");
     const parent = canvas.parentElement;
 
+    if (!ctx || !parent) return;
+
+    let layout = null;
+
     const build = () => {
       const dpr = window.devicePixelRatio || 1;
       const width = parent.clientWidth;
       const height = parent.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      if (!width || !height) return;
+      canvas.width = Math.ceil(width * dpr);
+      canvas.height = Math.ceil(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Draw text offscreen to sample pixel positions
-      ctx.clearRect(0, 0, width, height);
-      ctx.font = `700 ${fontSize}px Arial, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "#fff";
-      ctx.fillText(text, width / 2, height / 2);
+      // Fit the whole word inside the actual available width, including
+      // letter bounding boxes, so no final letter gets clipped on mobile.
+      const padding = Math.max(8, Math.min(24, width * 0.035));
+      const available = Math.max(1, width - padding * 2);
+      const setFont = (size) => {
+        ctx.font = `700 ${size}px Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+      };
+      let size = Math.min(fontSize, height * 0.74);
+      setFont(size);
+      let metric = ctx.measureText(text);
+      const measured = Math.max(metric.width,
+        metric.actualBoundingBoxLeft + metric.actualBoundingBoxRight);
+      size *= Math.min(1, available / Math.max(1, measured));
+      setFont(size);
+      metric = ctx.measureText(text);
+      const ascent = metric.actualBoundingBoxAscent || size * 0.75;
+      const descent = metric.actualBoundingBoxDescent || 0;
+      const centerX = width / 2 +
+        (metric.actualBoundingBoxLeft - metric.actualBoundingBoxRight) / 2;
+      const baseline = (height + ascent - descent) / 2;
+      layout = { width, height };
 
-      const imageData = ctx.getImageData(0, 0, width, height).data;
+      // Sample the fitted text at a higher density for small viewports.
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(text, centerX, baseline);
+      const sampleGap = Math.min(gap, Math.max(2, Math.floor(size / 24)));
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       const pts = [];
-      for (let y = 0; y < height; y += gap) {
-        for (let x = 0; x < width; x += gap) {
-          const alpha = imageData[(y * width + x) * 4 + 3];
-          if (alpha > 128) {
-            pts.push({
-              x: x + (Math.random() - 0.5) * 30,
-              y: y + (Math.random() - 0.5) * 30,
-              homeX: x,
-              homeY: y,
-              vx: 0,
-              vy: 0,
-            });
-          }
+      for (let y = 0; y < height; y += sampleGap) {
+        for (let x = 0; x < width; x += sampleGap) {
+          const px = Math.min(canvas.width - 1, Math.floor(x * dpr));
+          const py = Math.min(canvas.height - 1, Math.floor(y * dpr));
+          const alpha = imageData[(py * canvas.width + px) * 4 + 3];
+          if (alpha > 100) pts.push({ x, y, homeX: x, homeY: y, vx: 0, vy: 0 });
         }
       }
       particles.current = pts;
@@ -77,7 +94,8 @@ export default function ParticleTypography({
     };
 
     build();
-    window.addEventListener("resize", build);
+    const resizeObserver = new ResizeObserver(build);
+    resizeObserver.observe(parent);
 
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -91,14 +109,18 @@ export default function ParticleTypography({
     };
 
     parent.addEventListener("mousemove", onMove);
-    parent.addEventListener("touchmove", onMove, { passive: true });
     parent.addEventListener("mouseleave", onLeave);
 
     const animate = () => {
-      const width = parent.clientWidth;
-      const height = parent.clientHeight;
+      if (!layout) {
+        rafId.current = requestAnimationFrame(animate);
+        return;
+      }
+      const { width, height } = layout;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = particleColor;
+      // Draw only the particles: no transparent second word or ghost layer.
+      ctx.globalAlpha = 1;
 
       for (const p of particles.current) {
         const dx = p.x - mouse.current.x;
@@ -131,9 +153,8 @@ export default function ParticleTypography({
     rafId.current = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener("resize", build);
+      resizeObserver.disconnect();
       parent.removeEventListener("mousemove", onMove);
-      parent.removeEventListener("touchmove", onMove);
       parent.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafId.current);
     };

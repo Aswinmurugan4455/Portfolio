@@ -128,3 +128,6 @@
   color: var(--text-on-black-dim);
   line-height: 1.3;
 }
+.skills__item-label {
+  overflow-wrap: anywhere;
+}

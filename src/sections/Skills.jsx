@@ -20,7 +20,19 @@ const MARQUEE_ICONS = [
 
 const CATEGORIES = [
   {
-    title: "Full-Stack Development",
+    title: "Robotics Software",
+    items: [
+      { icon: Bot, label: "ROS 2 Humble" },
+      { icon: Workflow, label: "Topics / Services / Actions" },
+      { icon: Cpu, label: "URDF / Xacro" },
+      { icon: Settings2, label: "TF2 / RViz2" },
+      { icon: Gauge, label: "Gazebo Simulation" },
+      { icon: Bot, label: "ABB RobotStudio" },
+      { icon: Wrench, label: "LiDAR / Camera Integration" },
+    ],
+  },
+  {
+    title: "Programming & Web Development",
     items: [
       { icon: SiReact, label: "React", color: "#61DAFB", url: "https://react.dev" },
       { icon: SiDjango, label: "Django", color: "#44B78B", url: "https://www.djangoproject.com" },
@@ -28,6 +40,9 @@ const CATEGORIES = [
       { icon: SiHtml5, label: "HTML5", color: "#E34F26", url: "https://developer.mozilla.org/docs/Web/HTML" },
       { icon: SiCss, label: "CSS3", color: "#1572B6", url: "https://developer.mozilla.org/docs/Web/CSS" },
       { icon: SiPython, label: "Python", color: "#3776AB", url: "https://www.python.org" },
+      { icon: Cpu, label: "C / Embedded C (developing)" },
+      { icon: Cpu, label: "C++ (developing)" },
+      { icon: Settings2, label: "C# / .NET (developing)" },
     ],
   },
   {
@@ -41,10 +56,14 @@ const CATEGORIES = [
     title: "Industrial Automation",
     items: [
       { icon: Cpu, label: "Delta PLC" },
-      { icon: Settings2, label: "ISPSoft / DIAScreen" },
+      { icon: Settings2, label: "ISPSoft / WPLSoft / DOPSoft" },
+      { icon: Settings2, label: "Mitsubishi GX Works / GT Designer" },
+      { icon: Settings2, label: "Allen-Bradley Studio 5000 / FactoryTalk" },
+      { icon: Settings2, label: "Omron CX-Programmer / Sysmac Studio" },
       { icon: Zap, label: "ASDA-E3 Servo" },
       { icon: Gauge, label: "HMI Programming" },
-      { icon: Workflow, label: "Ladder Logic" },
+      { icon: Workflow, label: "Ladder Logic / Sequencing" },
+      { icon: Gauge, label: "PLC Simulation / FAT" },
     ],
   },
   {
@@ -107,11 +126,10 @@ export default function Skills() {
         <h2 className="skills__heading">
           Building With
           <br />
-          <span className="skills__heading-accent">Full-Stack &amp; Automation</span>
+          <span className="skills__heading-accent">Robotics &amp; Automation</span>
         </h2>
         <p className="skills__subtitle">
-          A toolkit that spans production-style web development and real
-          industrial control systems.
+          A toolkit spanning robotics software, industrial control systems, and web development.
         </p>
 
         <div className="skills__grid">

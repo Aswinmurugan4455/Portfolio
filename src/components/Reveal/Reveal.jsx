@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Reveal
@@ -23,7 +23,7 @@ export default function Reveal({ children, className = "", delay = 0 }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.03 }
     );
 
     observer.observe(el);

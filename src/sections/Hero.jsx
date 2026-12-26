@@ -1,4 +1,3 @@
-import React from "react";
 import TextPressure from "../components/TextPressure/TextPressure";
 import Magnetic from "../components/Magnetic/Magnetic";
 import useParallax from "../components/Parallax/useParallax";
@@ -21,7 +20,7 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <span className="section-eyebrow section-eyebrow--on-black">
-          Aspiring Full-Stack / Software Engineer
+          Robotics Software &amp; Industrial Automation
         </span>
 
         <h1 className="hero__hi">HI, I'M</h1>
@@ -35,10 +34,9 @@ export default function Hero() {
         <p className="hero__fullname">Aswin Murugan</p>
 
         <p className="hero__tagline">
-          A final-year Robotics &amp; Automation Engineering student moving
-          into full-stack development — building with React and Django,
-          backed by real experience wiring and programming PLCs, servo
-          drives, and robot controllers.
+          Robotics &amp; Automation engineering graduate building autonomous
+          robotics software, simulation projects and industrial control systems.
+          Experienced in PLC and HMI programming, with a foundation in full-stack development.
         </p>
 
         <div className="hero__actions">

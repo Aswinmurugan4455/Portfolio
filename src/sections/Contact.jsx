@@ -1,10 +1,13 @@
-import React from "react";
+import Reveal from "../components/Reveal/Reveal";
 import Magnetic from "../components/Magnetic/Magnetic";
 import useParallax from "../components/Parallax/useParallax";
 import "./Contact.css";
 
 export default function Contact() {
   const blob1 = useParallax(0.1);
+  const email = import.meta.env.VITE_CONTACT_EMAIL?.trim() || "aswinmurugan26@gmail.com";
+  const linkedin = import.meta.env.VITE_LINKEDIN_URL;
+  const github = "https://github.com/Aswinmurugan4455";
 
   return (
     <section id="contact" className="contact">
@@ -13,30 +16,25 @@ export default function Contact() {
         top: "10%", right: "6%",
       }} />
 
-      <div className="container contact__inner">
+      <Reveal className="container contact__inner">
         <span className="section-eyebrow section-eyebrow--on-white">Contact</span>
         <h2>LET'S GET<br />IN TOUCH</h2>
         <p>
-          Open to full-stack/software engineering internships and entry-level
-          roles, plus freelance web work — reach out however's easiest.
+          Open to entry-level robotics software, autonomous systems, robot simulation,
+          embedded software and industrial automation development roles.
         </p>
 
         <div className="contact__actions">
           <Magnetic>
-            <a href="mailto:you@example.com" className="btn btn--gradient">
-              Email Me →
-            </a>
+            <a href={`mailto:${email}`} className="btn btn--gradient">Email Me →</a>
           </Magnetic>
+          {linkedin && (
+            <a href={linkedin} target="_blank" rel="noreferrer" className="btn btn--outline-black">
+              LinkedIn
+            </a>
+          )}
           <a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn--outline-black"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/"
+            href={github}
             target="_blank"
             rel="noreferrer"
             className="btn btn--outline-black"
@@ -44,13 +42,13 @@ export default function Contact() {
             GitHub
           </a>
         </div>
-      </div>
+      </Reveal>
 
       <footer className="footer">
         <div className="container footer__grid">
           <div className="footer__brand">
             <span className="footer__logo">ASWIN MURUGAN</span>
-            <p>Aspiring full-stack/software engineer, backed by real industrial automation experience.</p>
+            <p>Robotics software and industrial automation, backed by hands-on engineering experience.</p>
           </div>
 
           <div className="footer__col">
@@ -62,9 +60,9 @@ export default function Contact() {
 
           <div className="footer__col">
             <h5>Connect</h5>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="mailto:you@example.com">Email</a>
+            {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+            <a href={github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={`mailto:${email}`}>Email</a>
           </div>
         </div>
 

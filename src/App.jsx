@@ -1,8 +1,6 @@
-import React from "react";
 import "./index.css";
 import BootLoader from "./components/BootLoader/BootLoader";
 import CustomCursor from "./components/CustomCursor/CustomCursor";
-import Reveal from "./components/Reveal/Reveal";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -17,10 +15,10 @@ export default function App() {
       <CustomCursor />
       <Navbar />
       <Hero />
-      <Reveal><About /></Reveal>
+      <About />
       <Projects />
-      <Reveal><Skills /></Reveal>
-      <Reveal><Contact /></Reveal>
+      <Skills />
+      <Contact />
     </div>
   );
 }
