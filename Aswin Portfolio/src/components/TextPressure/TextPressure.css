@@ -1,0 +1,17 @@
+.text-pressure {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  line-height: 1;
+  font-family: "Archivo Black", "Arial", sans-serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  user-select: none;
+  cursor: default;
+}
+
+.text-pressure__char {
+  display: inline-block;
+  transition: transform 0.06s ease-out, font-weight 0.06s ease-out;
+  will-change: transform, font-weight;
+  transform-origin: center bottom;
+}
